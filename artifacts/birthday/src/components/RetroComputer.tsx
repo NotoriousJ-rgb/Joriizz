@@ -69,7 +69,7 @@ export default function RetroComputer({
         >
           <div
             style={{
-              height: "clamp(200px, 55vw, 320px)",
+              height: "clamp(260px, 72vw, 380px)",
               background: screen === "power" ? "#0a0a0a" : "#0d1117",
               overflow: "hidden",
               position: "relative",

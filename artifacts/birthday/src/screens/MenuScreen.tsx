@@ -47,51 +47,55 @@ export default function MenuScreen({ onNav }: Props) {
       style={{ background: "linear-gradient(180deg, #0a0a14 0%, #0f0f20 100%)" }}
     >
       {/* Status bar */}
-      <div className="flex items-center justify-between px-4 pt-2 pb-1 flex-shrink-0">
-        <span className="text-[9px]" style={{ color: "rgba(255,215,0,0.5)", fontFamily: "monospace" }}>
+      <div className="flex items-center justify-between px-3 pt-1.5 pb-0.5 flex-shrink-0">
+        <span className="text-[8px]" style={{ color: "rgba(255,215,0,0.5)", fontFamily: "monospace" }}>
           Jheiriza OS
         </span>
         <div className="flex items-center gap-1">
           <motion.span
-            className="text-[8px]"
+            className="text-[7px]"
             style={{ color: "rgba(255,215,0,0.4)" }}
             animate={{ opacity: [0.4, 0.9, 0.4] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
             ♡
           </motion.span>
-          <span className="text-[8px]" style={{ color: "rgba(255,215,0,0.4)", fontFamily: "monospace" }}>
+          <span className="text-[7px]" style={{ color: "rgba(255,215,0,0.4)", fontFamily: "monospace" }}>
             100%
           </span>
         </div>
       </div>
 
-      {/* App grid */}
-      <div className="flex-1 flex items-center justify-center px-4 pb-3">
-        <div className="grid grid-cols-2 gap-4 w-full max-w-[240px]">
+      {/* App grid — fills remaining space */}
+      <div className="flex-1 flex items-center justify-center px-3">
+        <div
+          className="grid grid-cols-2 w-full"
+          style={{ gap: "clamp(6px, 2.5vw, 14px)", maxWidth: "260px" }}
+        >
           {apps.map((app, i) => (
             <motion.button
               key={app.screen}
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{
-                delay: i * 0.08,
+                delay: i * 0.07,
                 type: "spring",
-                stiffness: 260,
-                damping: 20,
+                stiffness: 280,
+                damping: 22,
               }}
               onClick={() => onNav(app.screen)}
-              className="flex flex-col items-center gap-1.5 cursor-pointer focus:outline-none group"
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.93 }}
+              className="flex flex-col items-center cursor-pointer focus:outline-none"
+              style={{ gap: "clamp(3px, 1vw, 6px)" }}
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.92 }}
             >
-              {/* App icon */}
+              {/* Icon tile */}
               <div
                 className="relative w-full rounded-2xl flex items-center justify-center"
                 style={{
                   aspectRatio: "1/1",
                   background: app.gradient,
-                  boxShadow: "0 4px 14px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.25)",
+                  boxShadow: "0 3px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.25)",
                 }}
               >
                 {/* Glare */}
@@ -104,31 +108,32 @@ export default function MenuScreen({ onNav }: Props) {
                   }}
                 />
                 <span
-                  className="relative z-10"
-                  style={{ fontSize: "clamp(22px, 8vw, 34px)", lineHeight: 1 }}
+                  className="relative z-10 select-none"
+                  style={{ fontSize: "clamp(20px, 6vw, 30px)", lineHeight: 1 }}
                 >
                   {app.icon}
                 </span>
-
-                {/* Tap ripple */}
-                <motion.div
-                  className="absolute inset-0 rounded-2xl"
-                  style={{ background: "rgba(255,255,255,0)", border: "2px solid transparent" }}
-                  whileHover={{ border: "2px solid rgba(255,255,255,0.3)" }}
-                />
               </div>
 
-              {/* App name */}
-              <div className="text-center">
+              {/* Label */}
+              <div className="text-center w-full">
                 <div
-                  className="text-[10px] font-semibold leading-tight"
-                  style={{ color: "#ffe066", fontFamily: "monospace" }}
+                  className="font-semibold leading-tight truncate"
+                  style={{
+                    color: "#ffe066",
+                    fontFamily: "monospace",
+                    fontSize: "clamp(8px, 2.2vw, 10px)",
+                  }}
                 >
                   {app.label}
                 </div>
                 <div
-                  className="text-[8px] leading-tight"
-                  style={{ color: "rgba(255,215,0,0.45)", fontFamily: "monospace" }}
+                  className="leading-tight truncate"
+                  style={{
+                    color: "rgba(255,215,0,0.45)",
+                    fontFamily: "monospace",
+                    fontSize: "clamp(7px, 1.8vw, 9px)",
+                  }}
                 >
                   {app.description}
                 </div>
@@ -139,11 +144,8 @@ export default function MenuScreen({ onNav }: Props) {
       </div>
 
       {/* Home indicator */}
-      <div className="flex justify-center pb-2 flex-shrink-0">
-        <div
-          className="w-12 h-1 rounded-full"
-          style={{ background: "rgba(255,215,0,0.2)" }}
-        />
+      <div className="flex justify-center pb-1.5 flex-shrink-0">
+        <div className="w-10 h-0.5 rounded-full" style={{ background: "rgba(255,215,0,0.2)" }} />
       </div>
     </div>
   );
