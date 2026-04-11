@@ -10,9 +10,9 @@ import HappyBirthdayScreen from "@/screens/HappyBirthdayScreen";
 import StitchDecoration from "@/components/StitchDecoration";
 
 const SONGS = [
-  { id: "myh5xtfUG-I", label: "Song 1 ♪" },
-  { id: "aMX2JOzKoDY", label: "Song 2 ♪" },
-  { id: "NA40RemsKMo", label: "Song 3 ♪" },
+  { id: "myh5xtfUG-I", label: "double take", artist: "dhruv" },
+  { id: "aMX2JOzKoDY", label: "seasons", artist: "wave to earth" },
+  { id: "NA40RemsKMo", label: "IKAW LANG", artist: "NOBITA" },
 ];
 
 interface Props {
@@ -201,17 +201,21 @@ export default function RetroComputer({
 
             {/* Song label with fade on change */}
             <AnimatePresence mode="wait">
-              <motion.span
+              <motion.div
                 key={songIndex}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.35 }}
-                className="text-[10px] truncate"
-                style={{ color: "#ffe066", fontFamily: "monospace" }}
+                className="flex flex-col min-w-0"
               >
-                {song.label}
-              </motion.span>
+                <span className="text-[10px] font-semibold truncate leading-tight" style={{ color: "#ffe066", fontFamily: "monospace" }}>
+                  {song.label}
+                </span>
+                <span className="text-[8px] truncate leading-tight" style={{ color: "rgba(255,215,0,0.5)", fontFamily: "monospace" }}>
+                  {song.artist}
+                </span>
+              </motion.div>
             </AnimatePresence>
 
             {/* Mini visualizer bars */}

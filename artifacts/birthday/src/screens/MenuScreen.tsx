@@ -3,70 +3,148 @@ import { Screen } from "@/App";
 
 interface Props { onNav: (s: Screen) => void; }
 
-const items: { label: string; icon: string; screen: Screen; color: string }[] = [
-  { label: "Happy Birthday", icon: "🎂", screen: "happy-birthday", color: "#ffd700" },
-  { label: "100 Reasons I Love You", icon: "💛", screen: "reasons", color: "#ffe066" },
-  { label: "Memorable Moments", icon: "📸", screen: "memories", color: "#ffb347" },
-  { label: "Us", icon: "🫶", screen: "us", color: "#ff9ad5" },
+const apps: {
+  label: string;
+  description: string;
+  screen: Screen;
+  gradient: string;
+  icon: string;
+}[] = [
+  {
+    label: "Happy Birthday",
+    description: "Birthday Message",
+    screen: "happy-birthday",
+    gradient: "linear-gradient(135deg, #ffd700 0%, #ff9500 100%)",
+    icon: "🎂",
+  },
+  {
+    label: "100 Reasons",
+    description: "Why I Love You",
+    screen: "reasons",
+    gradient: "linear-gradient(135deg, #ffe066 0%, #ffb800 100%)",
+    icon: "💛",
+  },
+  {
+    label: "Memories",
+    description: "Our Moments",
+    screen: "memories",
+    gradient: "linear-gradient(135deg, #ffb347 0%, #e8820a 100%)",
+    icon: "📸",
+  },
+  {
+    label: "Us",
+    description: "Our Photos",
+    screen: "us",
+    gradient: "linear-gradient(135deg, #ff9ad5 0%, #c45ea8 100%)",
+    icon: "🫶",
+  },
 ];
 
 export default function MenuScreen({ onNav }: Props) {
   return (
     <div
-      className="w-full h-full flex flex-col items-center justify-center p-3 gap-2"
+      className="w-full h-full flex flex-col"
       style={{ background: "linear-gradient(180deg, #0a0a14 0%, #0f0f20 100%)" }}
     >
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="text-center mb-1"
-      >
-        <div className="text-lg font-bold" style={{ color: "#ffd700", textShadow: "0 0 12px rgba(255,215,0,0.6)", fontFamily: "monospace", letterSpacing: "0.05em" }}>
+      {/* Status bar */}
+      <div className="flex items-center justify-between px-4 pt-2 pb-1 flex-shrink-0">
+        <span className="text-[9px]" style={{ color: "rgba(255,215,0,0.5)", fontFamily: "monospace" }}>
           Jheiriza OS
-        </div>
-        <div className="text-[10px]" style={{ color: "#ffb347", fontFamily: "monospace" }}>
-          Select a program 💛
-        </div>
-      </motion.div>
-
-      <div className="flex flex-col gap-1.5 w-full max-w-[220px]">
-        {items.map((item, i) => (
-          <motion.button
-            key={item.screen}
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.18 + i * 0.1 }}
-            onClick={() => onNav(item.screen)}
-            className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2 cursor-pointer focus:outline-none"
-            style={{
-              background: "rgba(255,215,0,0.06)",
-              border: `1px solid ${item.color}44`,
-              color: item.color,
-              fontFamily: "monospace",
-            }}
-            whileHover={{
-              background: `${item.color}18`,
-              border: `1px solid ${item.color}`,
-              x: 4,
-              boxShadow: `0 0 8px ${item.color}44`,
-            }}
-            whileTap={{ scale: 0.97 }}
+        </span>
+        <div className="flex items-center gap-1">
+          <motion.span
+            className="text-[8px]"
+            style={{ color: "rgba(255,215,0,0.4)" }}
+            animate={{ opacity: [0.4, 0.9, 0.4] }}
+            transition={{ duration: 2, repeat: Infinity }}
           >
-            <span className="text-sm">{item.icon}</span>
-            {item.label}
-          </motion.button>
-        ))}
+            ♡
+          </motion.span>
+          <span className="text-[8px]" style={{ color: "rgba(255,215,0,0.4)", fontFamily: "monospace" }}>
+            100%
+          </span>
+        </div>
       </div>
 
-      <motion.div
-        animate={{ opacity: [0.08, 0.15, 0.08] }}
-        transition={{ duration: 3, repeat: Infinity }}
-        className="absolute bottom-2 right-2"
-        style={{ color: "#ffd700", fontSize: "20px" }}
-      >
-        🐾
-      </motion.div>
+      {/* App grid */}
+      <div className="flex-1 flex items-center justify-center px-4 pb-3">
+        <div className="grid grid-cols-2 gap-4 w-full max-w-[240px]">
+          {apps.map((app, i) => (
+            <motion.button
+              key={app.screen}
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{
+                delay: i * 0.08,
+                type: "spring",
+                stiffness: 260,
+                damping: 20,
+              }}
+              onClick={() => onNav(app.screen)}
+              className="flex flex-col items-center gap-1.5 cursor-pointer focus:outline-none group"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.93 }}
+            >
+              {/* App icon */}
+              <div
+                className="relative w-full rounded-2xl flex items-center justify-center"
+                style={{
+                  aspectRatio: "1/1",
+                  background: app.gradient,
+                  boxShadow: "0 4px 14px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.25)",
+                }}
+              >
+                {/* Glare */}
+                <div
+                  className="absolute top-0 left-0 right-0 rounded-t-2xl"
+                  style={{
+                    height: "45%",
+                    background: "linear-gradient(180deg, rgba(255,255,255,0.22) 0%, transparent 100%)",
+                    borderRadius: "16px 16px 40% 40%",
+                  }}
+                />
+                <span
+                  className="relative z-10"
+                  style={{ fontSize: "clamp(22px, 8vw, 34px)", lineHeight: 1 }}
+                >
+                  {app.icon}
+                </span>
+
+                {/* Tap ripple */}
+                <motion.div
+                  className="absolute inset-0 rounded-2xl"
+                  style={{ background: "rgba(255,255,255,0)", border: "2px solid transparent" }}
+                  whileHover={{ border: "2px solid rgba(255,255,255,0.3)" }}
+                />
+              </div>
+
+              {/* App name */}
+              <div className="text-center">
+                <div
+                  className="text-[10px] font-semibold leading-tight"
+                  style={{ color: "#ffe066", fontFamily: "monospace" }}
+                >
+                  {app.label}
+                </div>
+                <div
+                  className="text-[8px] leading-tight"
+                  style={{ color: "rgba(255,215,0,0.45)", fontFamily: "monospace" }}
+                >
+                  {app.description}
+                </div>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+
+      {/* Home indicator */}
+      <div className="flex justify-center pb-2 flex-shrink-0">
+        <div
+          className="w-12 h-1 rounded-full"
+          style={{ background: "rgba(255,215,0,0.2)" }}
+        />
+      </div>
     </div>
   );
 }
