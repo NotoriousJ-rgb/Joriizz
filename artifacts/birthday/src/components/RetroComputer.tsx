@@ -36,7 +36,6 @@ export default function RetroComputer({
   return (
     <div className="relative flex flex-col items-center select-none">
 
-      {/* Stitch sitting on top */}
       <motion.div
         className="absolute -top-12 right-2 z-20"
         animate={{ y: [0, -5, 0] }}
@@ -45,7 +44,6 @@ export default function RetroComputer({
         <StitchDecoration className="w-16 h-16 drop-shadow-lg" />
       </motion.div>
 
-      {/* Monitor body */}
       <div
         className="relative rounded-2xl overflow-hidden"
         style={{
@@ -58,7 +56,6 @@ export default function RetroComputer({
       >
         <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-0.5 rounded-full bg-yellow-300 opacity-60" />
 
-        {/* Screen bezel */}
         <div
           className="relative rounded-xl overflow-hidden"
           style={{
@@ -75,12 +72,9 @@ export default function RetroComputer({
               position: "relative",
             }}
           >
-            {/* Scanlines */}
             <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px)", zIndex: 10, pointerEvents: "none" }} />
-            {/* Glare */}
             <div style={{ position: "absolute", top: 0, left: 0, width: "40%", height: "30%", background: "linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%)", zIndex: 11, pointerEvents: "none", borderRadius: "0 0 40% 0" }} />
 
-            {/* Screen content with fade transitions */}
             <div className="relative z-[1] w-full h-full overflow-hidden">
               <AnimatePresence mode="wait">
                 {screen === "power" && (
@@ -123,7 +117,6 @@ export default function RetroComputer({
           </div>
         </div>
 
-        {/* Brand bar below screen */}
         <div className="mt-1.5 flex items-center justify-between px-1.5">
           <span className="text-[9px] font-bold tracking-widest" style={{ color: "#8a6000", fontFamily: "Arial, sans-serif" }}>
             Jheiriza OS
@@ -135,10 +128,8 @@ export default function RetroComputer({
         </div>
       </div>
 
-      {/* Monitor neck */}
       <div style={{ width: "40px", height: "12px", background: "linear-gradient(180deg, #e8a000 0%, #c88000 100%)", borderLeft: "2px solid #aa7000", borderRight: "2px solid #aa7000" }} />
 
-      {/* Base */}
       <div
         style={{
           width: "min(220px, 58vw)",
@@ -162,7 +153,6 @@ export default function RetroComputer({
         <div style={{ width: "32px", height: "3px", background: "#b88000", borderRadius: "2px" }} />
       </div>
 
-      {/* Music player bar */}
       {musicStarted && (
         <motion.div
           initial={{ opacity: 0, y: 6 }}
@@ -176,7 +166,6 @@ export default function RetroComputer({
             width: "min(300px, 80vw)",
           }}
         >
-          {/* Prev */}
           <motion.button
             onClick={onPrevSong}
             className="focus:outline-none cursor-pointer"
@@ -188,9 +177,7 @@ export default function RetroComputer({
             ⏮
           </motion.button>
 
-          {/* Song info */}
           <div className="flex-1 flex items-center gap-2 min-w-0">
-            {/* Animated note */}
             <motion.span
               animate={{ scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] }}
               transition={{ duration: 0.8, repeat: Infinity }}
@@ -199,7 +186,6 @@ export default function RetroComputer({
               ♪
             </motion.span>
 
-            {/* Song label with fade on change */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={songIndex}
@@ -218,7 +204,6 @@ export default function RetroComputer({
               </motion.div>
             </AnimatePresence>
 
-            {/* Mini visualizer bars */}
             <div className="flex gap-[2px] items-end h-4 flex-shrink-0">
               {[1, 2, 3, 4].map((_, i) => (
                 <motion.div
@@ -231,7 +216,6 @@ export default function RetroComputer({
             </div>
           </div>
 
-          {/* Next */}
           <motion.button
             onClick={onNextSong}
             className="focus:outline-none cursor-pointer"
@@ -245,14 +229,21 @@ export default function RetroComputer({
         </motion.div>
       )}
 
-      {/* Hidden YouTube iframe */}
       {musicStarted && !songFading && (
         <iframe
           key={songIndex}
-          className="sr-only absolute w-0 h-0 opacity-0 pointer-events-none"
-          src={`https://www.youtube.com/embed/${song.id}?autoplay=1&loop=1&playlist=${song.id}&controls=0`}
-          allow="autoplay"
+          src={`https://www.youtube.com/embed/${song.id}?autoplay=1&loop=1&playlist=${song.id}&controls=0&enablejsapi=1`}
+          allow="autoplay; encrypted-media; picture-in-picture"
           title="Birthday music"
+          style={{
+            position: "fixed",
+            bottom: "-300px",
+            left: "-300px",
+            width: "300px",
+            height: "169px",
+            border: "none",
+            pointerEvents: "none",
+          }}
         />
       )}
     </div>

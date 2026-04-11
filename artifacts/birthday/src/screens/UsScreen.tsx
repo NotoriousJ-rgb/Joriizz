@@ -15,13 +15,11 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="w-full h-full flex flex-col" style={{ background: "linear-gradient(160deg, #0a0a14 0%, #120818 100%)" }}>
-      {/* Header */}
       <div className="flex items-center gap-2 px-3 py-2 border-b flex-shrink-0" style={{ borderColor: "rgba(255,154,213,0.2)" }}>
         <BackButton onBack={onBack} />
         <span style={{ color: "#ff9ad5", fontFamily: "monospace", fontSize: "11px", fontWeight: 700 }}>🫶 US</span>
       </div>
 
-      {/* Message */}
       <motion.div
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
@@ -33,10 +31,8 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
         </p>
       </motion.div>
 
-      {/* Photo grid */}
       <div className="flex-1 overflow-y-auto px-2 pb-2">
         <div className="grid grid-cols-2 gap-1.5">
-          {/* Big featured photo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -46,11 +42,7 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
             onClick={() => setActive(0)}
             whileHover={{ scale: 1.01, borderColor: "rgba(255,154,213,0.8)" }}
           >
-            <img
-              src={photos[0].src}
-              alt={photos[0].caption}
-              className="w-full h-full object-cover"
-            />
+            <img src={photos[0].src} alt={photos[0].caption} className="w-full h-full object-cover" />
             <div
               className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2"
               style={{ background: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%)" }}
@@ -59,7 +51,6 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
             </div>
           </motion.div>
 
-          {/* Smaller photos */}
           {photos.slice(1).map((photo, i) => (
             <motion.div
               key={i}
@@ -71,11 +62,7 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
               onClick={() => setActive(i + 1)}
               whileHover={{ scale: 1.03, borderColor: "rgba(255,154,213,0.8)" }}
             >
-              <img
-                src={photo.src}
-                alt={photo.caption}
-                className="w-full h-full object-cover"
-              />
+              <img src={photo.src} alt={photo.caption} className="w-full h-full object-cover" />
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-1"
                 style={{ background: "linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 60%)" }}
@@ -86,7 +73,6 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
           ))}
         </div>
 
-        {/* Bottom love note */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -100,7 +86,6 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
         </motion.div>
       </div>
 
-      {/* Lightbox */}
       <AnimatePresence>
         {active !== null && (
           <motion.div
@@ -127,7 +112,6 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
               <p className="mt-2 text-[9px] text-center" style={{ color: "#ff9ad5", fontFamily: "monospace" }}>
                 {photos[active].caption}
               </p>
-              {/* Nav arrows */}
               <div className="flex gap-4 mt-2">
                 <motion.button
                   onClick={() => setActive(a => a !== null ? (a - 1 + photos.length) % photos.length : 0)}

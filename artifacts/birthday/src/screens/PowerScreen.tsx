@@ -14,7 +14,6 @@ export default function PowerScreen({ onBoot }: Props) {
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center bg-[#0a0a0a] gap-4">
-      {/* Power button */}
       <motion.button
         onClick={handle}
         className="relative w-16 h-16 rounded-full flex items-center justify-center cursor-pointer focus:outline-none"
@@ -42,7 +41,6 @@ export default function PowerScreen({ onBoot }: Props) {
         {pressed ? "Starting..." : "Power On"}
       </motion.p>
 
-      {/* Small stitch paw prints */}
       <div className="absolute bottom-3 right-3 opacity-20">
         <svg viewBox="0 0 30 30" className="w-6 h-6" fill="#ffd700">
           <circle cx="10" cy="12" r="3" />
