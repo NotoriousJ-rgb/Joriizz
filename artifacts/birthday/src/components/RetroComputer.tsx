@@ -38,38 +38,38 @@ export default function RetroComputer({
 
       {/* Stitch sitting on top */}
       <motion.div
-        className="absolute -top-16 right-4 z-20"
-        animate={{ y: [0, -6, 0] }}
+        className="absolute -top-12 right-2 z-20"
+        animate={{ y: [0, -5, 0] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
       >
-        <StitchDecoration className="w-24 h-24 drop-shadow-lg" />
+        <StitchDecoration className="w-16 h-16 drop-shadow-lg" />
       </motion.div>
 
       {/* Monitor body */}
       <div
-        className="relative rounded-3xl overflow-hidden"
+        className="relative rounded-2xl overflow-hidden"
         style={{
-          width: "clamp(300px, 90vw, 480px)",
+          width: "min(260px, 72vw)",
           background: "linear-gradient(180deg, #ffd700 0%, #ffb800 60%, #e8a000 100%)",
-          boxShadow: "0 8px 32px rgba(180,120,0,0.4), inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -4px 8px rgba(0,0,0,0.1)",
-          padding: "16px 16px 8px",
-          border: "3px solid #cc9000",
+          boxShadow: "0 6px 20px rgba(180,120,0,0.4), inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -3px 6px rgba(0,0,0,0.1)",
+          padding: "10px 10px 6px",
+          border: "2px solid #cc9000",
         }}
       >
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-1 rounded-full bg-yellow-300 opacity-60" />
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-0.5 rounded-full bg-yellow-300 opacity-60" />
 
         {/* Screen bezel */}
         <div
-          className="relative rounded-2xl overflow-hidden"
+          className="relative rounded-xl overflow-hidden"
           style={{
             background: "#1a1a1a",
-            boxShadow: "inset 0 2px 8px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.3)",
-            border: "3px solid #111",
+            boxShadow: "inset 0 2px 6px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.3)",
+            border: "2px solid #111",
           }}
         >
           <div
             style={{
-              height: "clamp(260px, 72vw, 380px)",
+              height: "min(190px, 50vw)",
               background: screen === "power" ? "#0a0a0a" : "#0d1117",
               overflow: "hidden",
               position: "relative",
@@ -124,56 +124,56 @@ export default function RetroComputer({
         </div>
 
         {/* Brand bar below screen */}
-        <div className="mt-2 flex items-center justify-between px-2">
-          <span className="text-xs font-bold tracking-widest" style={{ color: "#8a6000", fontFamily: "Arial, sans-serif", letterSpacing: "0.15em" }}>
+        <div className="mt-1.5 flex items-center justify-between px-1.5">
+          <span className="text-[9px] font-bold tracking-widest" style={{ color: "#8a6000", fontFamily: "Arial, sans-serif" }}>
             Jheiriza OS
           </span>
-          <div className="flex gap-2 items-center">
-            <div className="w-2 h-2 rounded-full bg-yellow-300 border border-yellow-600" />
-            <div className="w-2 h-2 rounded-full bg-yellow-300 border border-yellow-600" />
+          <div className="flex gap-1.5 items-center">
+            <div className="w-1.5 h-1.5 rounded-full bg-yellow-300 border border-yellow-600" />
+            <div className="w-1.5 h-1.5 rounded-full bg-yellow-300 border border-yellow-600" />
           </div>
         </div>
       </div>
 
       {/* Monitor neck */}
-      <div style={{ width: "60px", height: "18px", background: "linear-gradient(180deg, #e8a000 0%, #c88000 100%)", borderLeft: "2px solid #aa7000", borderRight: "2px solid #aa7000" }} />
+      <div style={{ width: "40px", height: "12px", background: "linear-gradient(180deg, #e8a000 0%, #c88000 100%)", borderLeft: "2px solid #aa7000", borderRight: "2px solid #aa7000" }} />
 
       {/* Base */}
       <div
         style={{
-          width: "clamp(200px, 55vw, 300px)",
-          height: "22px",
+          width: "min(170px, 47vw)",
+          height: "14px",
           background: "linear-gradient(180deg, #ffd700 0%, #e8a000 100%)",
-          borderRadius: "0 0 40px 40px",
+          borderRadius: "0 0 30px 30px",
           border: "2px solid #cc9000",
           borderTop: "none",
-          boxShadow: "0 6px 12px rgba(180,120,0,0.3)",
+          boxShadow: "0 4px 8px rgba(180,120,0,0.3)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: "12px",
+          gap: "8px",
         }}
       >
         <motion.div
-          style={{ width: "8px", height: "8px", borderRadius: "50%", background: screen === "power" ? "#555" : "#00ff88" }}
+          style={{ width: "6px", height: "6px", borderRadius: "50%", background: screen === "power" ? "#555" : "#00ff88" }}
           animate={screen !== "power" ? { opacity: [1, 0.5, 1] } : {}}
           transition={{ duration: 2, repeat: Infinity }}
         />
-        <div style={{ width: "50px", height: "5px", background: "#b88000", borderRadius: "3px" }} />
+        <div style={{ width: "32px", height: "3px", background: "#b88000", borderRadius: "2px" }} />
       </div>
 
       {/* Music player bar */}
       {musicStarted && (
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="mt-3 flex items-center gap-3 px-4 py-2 rounded-2xl"
+          className="mt-2 flex items-center gap-2 px-3 py-1.5 rounded-xl"
           style={{
             background: "rgba(0,0,0,0.18)",
             border: "1px solid rgba(255,215,0,0.25)",
             backdropFilter: "blur(8px)",
-            width: "clamp(200px, 70vw, 320px)",
+            width: "min(240px, 68vw)",
           }}
         >
           {/* Prev */}
