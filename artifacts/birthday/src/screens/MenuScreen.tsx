@@ -4,7 +4,8 @@ import { Screen } from "@/App";
 interface Props { onNav: (s: Screen) => void; }
 
 const items: { label: string; icon: string; screen: Screen; color: string }[] = [
-  { label: "100 Reasons I Love You", icon: "💛", screen: "reasons", color: "#ffd700" },
+  { label: "Happy Birthday", icon: "🎂", screen: "happy-birthday", color: "#ffd700" },
+  { label: "100 Reasons I Love You", icon: "💛", screen: "reasons", color: "#ffe066" },
   { label: "Memorable Moments", icon: "📸", screen: "memories", color: "#ffb347" },
   { label: "Us", icon: "🫶", screen: "us", color: "#ff9ad5" },
 ];
@@ -15,7 +16,6 @@ export default function MenuScreen({ onNav }: Props) {
       className="w-full h-full flex flex-col items-center justify-center p-3 gap-2"
       style={{ background: "linear-gradient(180deg, #0a0a14 0%, #0f0f20 100%)" }}
     >
-      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -23,23 +23,22 @@ export default function MenuScreen({ onNav }: Props) {
         className="text-center mb-1"
       >
         <div className="text-lg font-bold" style={{ color: "#ffd700", textShadow: "0 0 12px rgba(255,215,0,0.6)", fontFamily: "monospace", letterSpacing: "0.05em" }}>
-          Happy Birthday
+          Jheiriza OS
         </div>
-        <div className="text-xs" style={{ color: "#ffb347", fontFamily: "monospace" }}>
-          Babi 💛
+        <div className="text-[10px]" style={{ color: "#ffb347", fontFamily: "monospace" }}>
+          Select a program 💛
         </div>
       </motion.div>
 
-      {/* Menu items */}
       <div className="flex flex-col gap-1.5 w-full max-w-[220px]">
         {items.map((item, i) => (
           <motion.button
             key={item.screen}
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 + i * 0.12 }}
+            transition={{ delay: 0.18 + i * 0.1 }}
             onClick={() => onNav(item.screen)}
-            className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2 cursor-pointer focus:outline-none transition-all"
+            className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2 cursor-pointer focus:outline-none"
             style={{
               background: "rgba(255,215,0,0.06)",
               border: `1px solid ${item.color}44`,
@@ -60,7 +59,6 @@ export default function MenuScreen({ onNav }: Props) {
         ))}
       </div>
 
-      {/* Small stitch paw watermark */}
       <motion.div
         animate={{ opacity: [0.08, 0.15, 0.08] }}
         transition={{ duration: 3, repeat: Infinity }}

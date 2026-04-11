@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Screen } from "@/App";
 import PowerScreen from "@/screens/PowerScreen";
@@ -7,23 +6,37 @@ import MenuScreen from "@/screens/MenuScreen";
 import ReasonsScreen from "@/screens/ReasonsScreen";
 import MemoriesScreen from "@/screens/MemoriesScreen";
 import UsScreen from "@/screens/UsScreen";
+import HappyBirthdayScreen from "@/screens/HappyBirthdayScreen";
 import StitchDecoration from "@/components/StitchDecoration";
+
+const SONGS = [
+  { id: "myh5xtfUG-I", label: "Song 1 ♪" },
+  { id: "aMX2JOzKoDY", label: "Song 2 ♪" },
+  { id: "NA40RemsKMo", label: "Song 3 ♪" },
+];
 
 interface Props {
   screen: Screen;
   musicStarted: boolean;
+  songIndex: number;
+  songFading: boolean;
   onBoot: () => void;
   onBootComplete: () => void;
   onNav: (s: Screen) => void;
+  onPrevSong: () => void;
+  onNextSong: () => void;
 }
 
-export default function RetroComputer({ screen, musicStarted, onBoot, onBootComplete, onNav }: Props) {
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+export default function RetroComputer({
+  screen, musicStarted, songIndex, songFading,
+  onBoot, onBootComplete, onNav, onPrevSong, onNextSong,
+}: Props) {
+  const song = SONGS[songIndex];
 
   return (
     <div className="relative flex flex-col items-center select-none">
 
-      {/* Stitch sitting on top of computer */}
+      {/* Stitch sitting on top */}
       <motion.div
         className="absolute -top-16 right-4 z-20"
         animate={{ y: [0, -6, 0] }}
@@ -32,7 +45,7 @@ export default function RetroComputer({ screen, musicStarted, onBoot, onBootComp
         <StitchDecoration className="w-24 h-24 drop-shadow-lg" />
       </motion.div>
 
-      {/* Monitor */}
+      {/* Monitor body */}
       <div
         className="relative rounded-3xl overflow-hidden"
         style={{
@@ -43,7 +56,6 @@ export default function RetroComputer({ screen, musicStarted, onBoot, onBootComp
           border: "3px solid #cc9000",
         }}
       >
-        {/* Monitor top ridge detail */}
         <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-1 rounded-full bg-yellow-300 opacity-60" />
 
         {/* Screen bezel */}
@@ -55,7 +67,6 @@ export default function RetroComputer({ screen, musicStarted, onBoot, onBootComp
             border: "3px solid #111",
           }}
         >
-          {/* Screen area */}
           <div
             style={{
               height: "clamp(200px, 55vw, 320px)",
@@ -64,62 +75,46 @@ export default function RetroComputer({ screen, musicStarted, onBoot, onBootComp
               position: "relative",
             }}
           >
-            {/* Scanline overlay */}
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                background: "repeating-linear-gradient(transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px)",
-                zIndex: 10,
-                pointerEvents: "none",
-              }}
-            />
+            {/* Scanlines */}
+            <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px)", zIndex: 10, pointerEvents: "none" }} />
+            {/* Glare */}
+            <div style={{ position: "absolute", top: 0, left: 0, width: "40%", height: "30%", background: "linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%)", zIndex: 11, pointerEvents: "none", borderRadius: "0 0 40% 0" }} />
 
-            {/* Screen reflection glare */}
-            <div
-              style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "40%",
-                height: "30%",
-                background: "linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%)",
-                zIndex: 11,
-                pointerEvents: "none",
-                borderRadius: "0 0 40% 0",
-              }}
-            />
-
-            {/* Screen content */}
+            {/* Screen content with fade transitions */}
             <div className="relative z-[1] w-full h-full overflow-hidden">
               <AnimatePresence mode="wait">
                 {screen === "power" && (
-                  <motion.div key="power" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <motion.div key="power" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
                     <PowerScreen onBoot={onBoot} />
                   </motion.div>
                 )}
                 {screen === "boot" && (
-                  <motion.div key="boot" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <motion.div key="boot" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
                     <BootScreen onComplete={onBootComplete} />
                   </motion.div>
                 )}
                 {screen === "menu" && (
-                  <motion.div key="menu" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <motion.div key="menu" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
                     <MenuScreen onNav={onNav} />
                   </motion.div>
                 )}
+                {screen === "happy-birthday" && (
+                  <motion.div key="happy-birthday" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+                    <HappyBirthdayScreen onBack={() => onNav("menu")} />
+                  </motion.div>
+                )}
                 {screen === "reasons" && (
-                  <motion.div key="reasons" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <motion.div key="reasons" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
                     <ReasonsScreen onBack={() => onNav("menu")} />
                   </motion.div>
                 )}
                 {screen === "memories" && (
-                  <motion.div key="memories" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <motion.div key="memories" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
                     <MemoriesScreen onBack={() => onNav("menu")} />
                   </motion.div>
                 )}
                 {screen === "us" && (
-                  <motion.div key="us" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <motion.div key="us" className="w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
                     <UsScreen onBack={() => onNav("menu")} />
                   </motion.div>
                 )}
@@ -128,16 +123,12 @@ export default function RetroComputer({ screen, musicStarted, onBoot, onBootComp
           </div>
         </div>
 
-        {/* Below screen - brand bar */}
+        {/* Brand bar below screen */}
         <div className="mt-2 flex items-center justify-between px-2">
-          <span
-            className="text-xs font-bold tracking-widest"
-            style={{ color: "#8a6000", fontFamily: "Arial, sans-serif", letterSpacing: "0.15em" }}
-          >
+          <span className="text-xs font-bold tracking-widest" style={{ color: "#8a6000", fontFamily: "Arial, sans-serif", letterSpacing: "0.15em" }}>
             Jheiriza OS
           </span>
           <div className="flex gap-2 items-center">
-            {/* Small decorative dots */}
             <div className="w-2 h-2 rounded-full bg-yellow-300 border border-yellow-600" />
             <div className="w-2 h-2 rounded-full bg-yellow-300 border border-yellow-600" />
           </div>
@@ -145,17 +136,9 @@ export default function RetroComputer({ screen, musicStarted, onBoot, onBootComp
       </div>
 
       {/* Monitor neck */}
-      <div
-        style={{
-          width: "60px",
-          height: "18px",
-          background: "linear-gradient(180deg, #e8a000 0%, #c88000 100%)",
-          borderLeft: "2px solid #aa7000",
-          borderRight: "2px solid #aa7000",
-        }}
-      />
+      <div style={{ width: "60px", height: "18px", background: "linear-gradient(180deg, #e8a000 0%, #c88000 100%)", borderLeft: "2px solid #aa7000", borderRight: "2px solid #aa7000" }} />
 
-      {/* Base / Stand */}
+      {/* Base */}
       <div
         style={{
           width: "clamp(200px, 55vw, 300px)",
@@ -171,22 +154,99 @@ export default function RetroComputer({ screen, musicStarted, onBoot, onBootComp
           gap: "12px",
         }}
       >
-        {/* Power indicator LED */}
         <motion.div
           style={{ width: "8px", height: "8px", borderRadius: "50%", background: screen === "power" ? "#555" : "#00ff88" }}
           animate={screen !== "power" ? { opacity: [1, 0.5, 1] } : {}}
           transition={{ duration: 2, repeat: Infinity }}
         />
-        {/* Decorative disk slot */}
         <div style={{ width: "50px", height: "5px", background: "#b88000", borderRadius: "3px" }} />
       </div>
 
-      {/* YouTube audio - only plays after boot */}
+      {/* Music player bar */}
       {musicStarted && (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mt-3 flex items-center gap-3 px-4 py-2 rounded-2xl"
+          style={{
+            background: "rgba(0,0,0,0.18)",
+            border: "1px solid rgba(255,215,0,0.25)",
+            backdropFilter: "blur(8px)",
+            width: "clamp(200px, 70vw, 320px)",
+          }}
+        >
+          {/* Prev */}
+          <motion.button
+            onClick={onPrevSong}
+            className="focus:outline-none cursor-pointer"
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.9 }}
+            style={{ color: "#ffd700", fontSize: "14px", lineHeight: 1 }}
+            title="Previous song"
+          >
+            ⏮
+          </motion.button>
+
+          {/* Song info */}
+          <div className="flex-1 flex items-center gap-2 min-w-0">
+            {/* Animated note */}
+            <motion.span
+              animate={{ scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] }}
+              transition={{ duration: 0.8, repeat: Infinity }}
+              style={{ color: "#ffd700", fontSize: "12px", flexShrink: 0 }}
+            >
+              ♪
+            </motion.span>
+
+            {/* Song label with fade on change */}
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={songIndex}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.35 }}
+                className="text-[10px] truncate"
+                style={{ color: "#ffe066", fontFamily: "monospace" }}
+              >
+                {song.label}
+              </motion.span>
+            </AnimatePresence>
+
+            {/* Mini visualizer bars */}
+            <div className="flex gap-[2px] items-end h-4 flex-shrink-0">
+              {[1, 2, 3, 4].map((_, i) => (
+                <motion.div
+                  key={i}
+                  style={{ width: "3px", background: "#ffd700", borderRadius: "1px" }}
+                  animate={{ height: ["4px", `${8 + i * 3}px`, "4px"] }}
+                  transition={{ duration: 0.5 + i * 0.15, repeat: Infinity, delay: i * 0.1 }}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Next */}
+          <motion.button
+            onClick={onNextSong}
+            className="focus:outline-none cursor-pointer"
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.9 }}
+            style={{ color: "#ffd700", fontSize: "14px", lineHeight: 1 }}
+            title="Next song"
+          >
+            ⏭
+          </motion.button>
+        </motion.div>
+      )}
+
+      {/* Hidden YouTube iframe */}
+      {musicStarted && !songFading && (
         <iframe
-          ref={iframeRef}
+          key={songIndex}
           className="sr-only absolute w-0 h-0 opacity-0 pointer-events-none"
-          src="https://www.youtube.com/embed/myh5xtfUG-I?autoplay=1&loop=1&playlist=myh5xtfUG-I&controls=0"
+          src={`https://www.youtube.com/embed/${song.id}?autoplay=1&loop=1&playlist=${song.id}&controls=0`}
           allow="autoplay"
           title="Birthday music"
         />
