@@ -134,7 +134,7 @@ export default function RetroComputer({ screen, musicStarted, onBoot, onBootComp
             className="text-xs font-bold tracking-widest"
             style={{ color: "#8a6000", fontFamily: "Arial, sans-serif", letterSpacing: "0.15em" }}
           >
-            OHANA OS
+            Jheiriza OS
           </span>
           <div className="flex gap-2 items-center">
             {/* Small decorative dots */}
