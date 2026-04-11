@@ -12,93 +12,48 @@ const paragraphs = [
 
 export default function HappyBirthdayScreen({ onBack }: { onBack: () => void }) {
   return (
-    <div className="w-full h-full flex flex-col" style={{ background: "linear-gradient(180deg, #0a0a14 0%, #0d0818 100%)" }}>
-      {/* Header */}
-      <div
-        className="flex items-center gap-2 px-3 py-2 flex-shrink-0 border-b"
-        style={{ borderColor: "rgba(255,215,0,0.15)" }}
-      >
+    <div className="w-full h-full flex flex-col" style={{ background: "linear-gradient(180deg,#0a0a14 0%,#0d0818 100%)" }}>
+      <div className="flex items-center gap-2 px-3 py-2 flex-shrink-0 border-b" style={{ borderColor: "rgba(255,215,0,0.15)" }}>
         <BackButton onBack={onBack} />
-        <span className="text-[10px] font-bold tracking-widest" style={{ color: "#ffd700", fontFamily: "monospace" }}>
-          HAPPY BIRTHDAY 🎂
-        </span>
+        <span style={{ color: "#ffd700", fontFamily: "monospace", fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em" }}>🎂 HAPPY BIRTHDAY</span>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 overflow-y-auto px-3 py-3 flex flex-col gap-2.5">
-        {/* Decorative top */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.1 }}
-          className="text-center"
-        >
-          <motion.div
-            animate={{ rotate: [0, 5, -5, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
-            className="text-2xl"
-          >
-            🎂
-          </motion.div>
+      <div className="flex-1 overflow-y-auto px-3 py-2 flex flex-col gap-2">
+        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="text-center">
+          <motion.div animate={{ rotate: [0, 5, -5, 0] }} transition={{ duration: 3, repeat: Infinity }} style={{ fontSize: "28px" }}>🎂</motion.div>
           <div className="flex justify-center gap-1 mt-1">
             {["✨","💛","🎉","💕","🎈"].map((e, i) => (
-              <motion.span
-                key={i}
-                className="text-sm"
-                animate={{ y: [0, -3, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}
-              >
-                {e}
-              </motion.span>
+              <motion.span key={i} style={{ fontSize: "14px" }} animate={{ y: [0, -3, 0] }} transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}>{e}</motion.span>
             ))}
           </div>
         </motion.div>
 
-        {/* Paragraphs */}
         {paragraphs.map((p, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 + i * 0.12 }}
-            className={`rounded-xl px-3 py-2.5 ${i === 0 ? "text-center" : ""}`}
+            transition={{ delay: 0.15 + i * 0.1 }}
+            className={`rounded-xl px-3 py-2 ${i === 0 ? "text-center" : ""}`}
             style={{
-              background: i === 0
-                ? "rgba(255,215,0,0.08)"
-                : i === paragraphs.length - 1
-                ? "rgba(255,154,213,0.06)"
-                : "rgba(255,215,0,0.03)",
-              border: `1px solid ${i === 0 ? "rgba(255,215,0,0.2)" : i === paragraphs.length - 1 ? "rgba(255,154,213,0.15)" : "rgba(255,215,0,0.08)"}`,
+              background: i === 0 ? "rgba(255,215,0,0.08)" : i === paragraphs.length - 1 ? "rgba(255,154,213,0.06)" : "rgba(255,215,0,0.03)",
+              border: `1px solid ${i === 0 ? "rgba(255,215,0,0.2)" : i === paragraphs.length - 1 ? "rgba(255,154,213,0.15)" : "rgba(255,215,0,0.07)"}`,
             }}
           >
-            <p
-              className={`text-[9px] leading-relaxed ${i === 0 ? "font-bold text-[11px]" : ""}`}
-              style={{
-                color: i === 0 ? "#ffd700"
-                  : i === paragraphs.length - 1 ? "#ff9ad5"
-                  : "#ffe066",
-                fontFamily: "monospace",
-              }}
-            >
+            <p style={{
+              fontSize: i === 0 ? "13px" : "11px",
+              fontWeight: i === 0 ? 700 : 400,
+              color: i === 0 ? "#ffd700" : i === paragraphs.length - 1 ? "#ff9ad5" : "#ffe066",
+              fontFamily: "monospace",
+              lineHeight: 1.6,
+            }}>
               {p}
             </p>
           </motion.div>
         ))}
 
-        {/* Bottom */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="text-center pb-1"
-        >
-          <motion.div
-            animate={{ scale: [1, 1.15, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="text-xl"
-          >
-            💛
-          </motion.div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="text-center pb-1">
+          <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 1.5, repeat: Infinity }} style={{ fontSize: "22px" }}>💛</motion.span>
         </motion.div>
       </div>
     </div>

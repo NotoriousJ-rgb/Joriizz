@@ -18,9 +18,7 @@ export default function UsScreen({ onBack }: { onBack: () => void }) {
       {/* Header */}
       <div className="flex items-center gap-2 px-3 py-2 border-b flex-shrink-0" style={{ borderColor: "rgba(255,154,213,0.2)" }}>
         <BackButton onBack={onBack} />
-        <span className="text-[10px] font-bold tracking-widest" style={{ color: "#ff9ad5", fontFamily: "monospace" }}>
-          US 🫶
-        </span>
+        <span style={{ color: "#ff9ad5", fontFamily: "monospace", fontSize: "11px", fontWeight: 700 }}>🫶 US</span>
       </div>
 
       {/* Message */}

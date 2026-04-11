@@ -49,7 +49,7 @@ export default function RetroComputer({
       <div
         className="relative rounded-2xl overflow-hidden"
         style={{
-          width: "min(260px, 72vw)",
+          width: "min(330px, 86vw)",
           background: "linear-gradient(180deg, #ffd700 0%, #ffb800 60%, #e8a000 100%)",
           boxShadow: "0 6px 20px rgba(180,120,0,0.4), inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -3px 6px rgba(0,0,0,0.1)",
           padding: "10px 10px 6px",
@@ -69,7 +69,7 @@ export default function RetroComputer({
         >
           <div
             style={{
-              height: "min(190px, 50vw)",
+              height: "min(240px, 62vw)",
               background: screen === "power" ? "#0a0a0a" : "#0d1117",
               overflow: "hidden",
               position: "relative",
@@ -141,7 +141,7 @@ export default function RetroComputer({
       {/* Base */}
       <div
         style={{
-          width: "min(170px, 47vw)",
+          width: "min(220px, 58vw)",
           height: "14px",
           background: "linear-gradient(180deg, #ffd700 0%, #e8a000 100%)",
           borderRadius: "0 0 30px 30px",
@@ -173,7 +173,7 @@ export default function RetroComputer({
             background: "rgba(0,0,0,0.18)",
             border: "1px solid rgba(255,215,0,0.25)",
             backdropFilter: "blur(8px)",
-            width: "min(240px, 68vw)",
+            width: "min(300px, 80vw)",
           }}
         >
           {/* Prev */}

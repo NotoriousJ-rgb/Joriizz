@@ -16,13 +16,13 @@ export default function MenuScreen({ onNav }: Props) {
       style={{ background: "linear-gradient(180deg,#0a0a14 0%,#0f0f20 100%)" }}>
 
       {/* Status bar */}
-      <div className="flex items-center justify-between px-2 flex-shrink-0" style={{ paddingTop: "5px", paddingBottom: "3px" }}>
-        <span style={{ color: "rgba(255,215,0,0.5)", fontFamily: "monospace", fontSize: "7px" }}>Jheiriza OS</span>
-        <motion.span style={{ color: "rgba(255,215,0,0.4)", fontSize: "8px" }} animate={{ opacity: [0.4, 0.9, 0.4] }} transition={{ duration: 2, repeat: Infinity }}>♡</motion.span>
+      <div className="flex items-center justify-between px-3 flex-shrink-0" style={{ paddingTop: "6px", paddingBottom: "4px" }}>
+        <span style={{ color: "rgba(255,215,0,0.6)", fontFamily: "monospace", fontSize: "9px", fontWeight: 600 }}>Jheiriza OS</span>
+        <motion.span style={{ color: "rgba(255,215,0,0.5)", fontSize: "10px" }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2, repeat: Infinity }}>♡</motion.span>
       </div>
 
-      {/* App grid — 2 rows × 2 cols, fills all remaining height */}
-      <div className="flex-1 grid grid-cols-2 min-h-0" style={{ gap: "6px", padding: "0 8px 6px" }}>
+      {/* 2×2 App grid */}
+      <div className="flex-1 grid grid-cols-2 min-h-0" style={{ gap: "8px", padding: "2px 10px 8px" }}>
         {apps.map((app, i) => (
           <motion.button
             key={app.screen}
@@ -30,30 +30,30 @@ export default function MenuScreen({ onNav }: Props) {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: i * 0.07, type: "spring", stiffness: 300, damping: 22 }}
             onClick={() => onNav(app.screen)}
-            className="flex flex-col items-center justify-center cursor-pointer focus:outline-none rounded-xl min-h-0"
+            className="flex flex-col items-center cursor-pointer focus:outline-none min-h-0"
+            style={{ gap: "4px" }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.93 }}
           >
-            {/* Icon tile — fills cell height proportionally */}
+            {/* Icon tile */}
             <div
               className="relative w-full rounded-xl flex items-center justify-center flex-1 min-h-0"
               style={{
                 background: app.gradient,
                 boxShadow: "0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.25)",
-                maxHeight: "56px",
+                maxHeight: "72px",
               }}
             >
               <div className="absolute top-0 left-0 right-0 rounded-t-xl"
-                style={{ height: "45%", background: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,transparent 100%)", borderRadius: "10px 10px 50% 50%" }} />
-              <span className="relative z-10 select-none" style={{ fontSize: "22px", lineHeight: 1 }}>{app.icon}</span>
+                style={{ height: "45%", background: "linear-gradient(180deg,rgba(255,255,255,0.22) 0%,transparent 100%)", borderRadius: "10px 10px 50% 50%" }} />
+              <span className="relative z-10 select-none" style={{ fontSize: "26px", lineHeight: 1 }}>{app.icon}</span>
             </div>
-
-            {/* Label */}
-            <div className="text-center w-full mt-0.5 flex-shrink-0">
-              <div style={{ color: "#ffe066", fontFamily: "monospace", fontSize: "8px", fontWeight: 600, lineHeight: 1.2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            {/* Labels */}
+            <div className="text-center w-full flex-shrink-0">
+              <div style={{ color: "#ffe066", fontFamily: "monospace", fontSize: "10px", fontWeight: 700, lineHeight: 1.3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 {app.label}
               </div>
-              <div style={{ color: "rgba(255,215,0,0.4)", fontFamily: "monospace", fontSize: "7px", lineHeight: 1.2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              <div style={{ color: "rgba(255,215,0,0.5)", fontFamily: "monospace", fontSize: "8px", lineHeight: 1.2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 {app.desc}
               </div>
             </div>
