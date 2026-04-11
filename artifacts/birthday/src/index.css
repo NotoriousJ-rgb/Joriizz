@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 0 0% 0%;
+  --foreground: 160 100% 80%;
+  --border: 160 100% 30%;
+  --card: 160 20% 6%;
+  --card-foreground: 160 100% 80%;
+  --card-border: 160 100% 25%;
+  --popover: 160 20% 6%;
+  --popover-foreground: 160 100% 80%;
+  --popover-border: 160 100% 25%;
+  --primary: 160 100% 50%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 160 30% 15%;
+  --secondary-foreground: 160 100% 80%;
+  --muted: 160 20% 10%;
+  --muted-foreground: 160 40% 50%;
+  --accent: 160 50% 20%;
+  --accent-foreground: 160 100% 80%;
+  --destructive: 0 80% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 160 100% 30%;
+  --ring: 160 100% 50%;
+  --sidebar: 160 20% 4%;
+  --sidebar-foreground: 160 100% 80%;
+  --sidebar-border: 160 100% 25%;
+  --sidebar-primary: 160 100% 50%;
+  --sidebar-primary-foreground: 0 0% 0%;
+  --sidebar-accent: 160 50% 15%;
+  --sidebar-accent-foreground: 160 100% 80%;
+  --sidebar-ring: 160 100% 50%;
+  --chart-1: 160 100% 50%;
+  --chart-2: 120 100% 50%;
+  --chart-3: 200 100% 50%;
+  --chart-4: 280 100% 50%;
+  --chart-5: 40 100% 50%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: 'Courier New', 'Fira Code', monospace;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --font-mono: var(--app-font-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-mono antialiased bg-background text-foreground;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 5px hsl(160 100% 50% / 0.5), 0 0 10px hsl(160 100% 50% / 0.3); }
+  50% { text-shadow: 0 0 10px hsl(160 100% 50% / 0.8), 0 0 20px hsl(160 100% 50% / 0.5), 0 0 30px hsl(160 100% 50% / 0.3); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.crt-effect {
+  animation: flicker 5s infinite;
+}
+
+.crt-effect::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 204, 0.03) 2px,
+    rgba(0, 255, 204, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.text-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(0 0% 5%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(160 100% 30%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(160 100% 50%);
+}
